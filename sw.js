@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ingoyun-cache-v13';
+const CACHE_NAME = 'ingoyun-cache-v14';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -14,7 +14,11 @@ const ASSETS_TO_CACHE = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE);
+      return Promise.all(
+        ASSETS_TO_CACHE.map((url) =>
+          cache.add(url).catch((err) => console.warn('SW cache skip:', url, err))
+        )
+      );
     }).then(() => self.skipWaiting())
   );
 });
@@ -34,9 +38,19 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
+
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
-      return cachedResponse || fetch(event.request);
-    }).catch(() => caches.match('./index.html'))
+      if (cachedResponse) return cachedResponse;
+      return fetch(event.request).catch(() => {
+        if (event.request.mode === 'navigate') {
+          return caches.match('./index.html');
+        }
+        return new Response('', { status: 404 });
+      });
+    })
   );
 });

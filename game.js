@@ -188,6 +188,7 @@ class IngoGame {
             pauseResumeBtn: document.getElementById('pause-resume-btn'),
             pauseRestartBtn: document.getElementById('pause-restart-btn'),
             pauseLevelMenuBtn: document.getElementById('pause-level-menu-btn'),
+            installPwaBtn: document.getElementById('install-pwa-btn'),
 
             timeoutModal: document.getElementById('timeout-modal'),
             timeoutModalWord: document.getElementById('timeout-modal-word'),
@@ -230,6 +231,33 @@ class IngoGame {
             this.hidePauseModal();
             this.showLevelSelectModal();
         });
+
+        // Native PWA Install Prompt (Android Chrome)
+        this.deferredInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            this.deferredInstallPrompt = e;
+            if (this.dom.installPwaBtn) {
+                this.dom.installPwaBtn.style.display = 'flex';
+            }
+        });
+        window.addEventListener('appinstalled', () => {
+            this.deferredInstallPrompt = null;
+            if (this.dom.installPwaBtn) {
+                this.dom.installPwaBtn.style.display = 'none';
+            }
+        });
+        if (this.dom.installPwaBtn) {
+            this.dom.installPwaBtn.addEventListener('click', async () => {
+                if (!this.deferredInstallPrompt) return;
+                this.deferredInstallPrompt.prompt();
+                try {
+                    await this.deferredInstallPrompt.userChoice;
+                } catch (err) {}
+                this.deferredInstallPrompt = null;
+                this.dom.installPwaBtn.style.display = 'none';
+            });
+        }
 
         // Timeout Modal buttons
         if (this.dom.timeoutRetryBtn) {
