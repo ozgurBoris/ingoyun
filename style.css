@@ -774,7 +774,7 @@ body {
     color: #fbbf24;
 }
 
-/* Dictionary List */
+/* Dictionary List (Flashcards: Front = EN, Back = TR) */
 .dict-list {
     display: flex;
     flex-direction: column;
@@ -786,18 +786,47 @@ body {
 }
 
 .dict-item {
+    perspective: 900px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.dict-card-inner {
+    display: grid;
+    width: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.38s cubic-bezier(0.22, 0.8, 0.36, 1);
+}
+
+.dict-item.flipped .dict-card-inner {
+    transform: rotateY(180deg);
+}
+
+.dict-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     background: #1e2220;
     border: 1px solid #333d38;
     border-radius: 12px;
     padding: 10px 12px;
+    min-height: 54px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
     text-align: left;
+}
+
+.dict-back {
+    transform: rotateY(180deg);
+    background: #232b26;
+    border-color: #22c55e;
 }
 
 .dict-item-info {
     flex: 1;
+    min-width: 0;
 }
 
 .dict-item-word {
@@ -807,9 +836,24 @@ body {
     color: #22c55e;
 }
 
+.dict-flip-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
 .dict-item-tr {
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 700;
     color: #ffffff;
+    line-height: 1.3;
+}
+
+.dict-back-sub {
+    font-size: 11px;
+    color: #a3e635;
+    margin-top: 2px;
+    opacity: 0.85;
 }
 
 .dict-speak-btn {

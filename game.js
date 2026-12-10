@@ -1548,29 +1548,50 @@ class IngoGame {
         this.pauseTimer();
         const dayEntry = this.wordsData.find(d => d.day === this.currentDay);
         this.dom.dictTitle.textContent = `📖 ${this.currentDay}. Gün Kelimeleri (${dayEntry.words.length})`;
-        
+
         const list = this.dom.dictList;
         list.innerHTML = '';
+        const frag = document.createDocumentFragment();
 
         dayEntry.words.forEach((w, i) => {
+            const engText = w.displayWord || w.word;
+            const posText = w.pos ? `(${w.pos})` : '';
             const item = document.createElement('div');
             item.className = 'dict-item';
             item.innerHTML = `
-                <div class="dict-item-info">
-                    <div class="dict-item-word">${i + 1}. ${w.displayWord || w.word} <small style="color:#a3e635;font-weight:normal;">(${w.pos || ''})</small></div>
-                    <div class="dict-item-tr">${w.meaning}</div>
+                <div class="dict-card-inner">
+                    <div class="dict-face dict-front">
+                        <div class="dict-item-info">
+                            <div class="dict-item-word">${i + 1}. ${engText} <small style="color:#a3e635;font-weight:normal;">${posText}</small></div>
+                            <div class="dict-flip-hint">Türkçesi için dokun ↻</div>
+                        </div>
+                        <button class="dict-speak-btn" title="Dinle">🔊</button>
+                    </div>
+                    <div class="dict-face dict-back">
+                        <div class="dict-item-info">
+                            <div class="dict-item-tr">${w.meaning}</div>
+                            <div class="dict-back-sub">${i + 1}. ${engText} ${posText}</div>
+                        </div>
+                        <button class="dict-speak-btn" title="Dinle">🔊</button>
+                    </div>
                 </div>
-                <button class="dict-speak-btn" title="Dinle">🔊</button>
             `;
 
-            item.querySelector('.dict-speak-btn').addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (window.sounds) window.sounds.speak(w.displayWord || w.word);
+            item.addEventListener('click', () => {
+                item.classList.toggle('flipped');
             });
 
-            list.appendChild(item);
+            item.querySelectorAll('.dict-speak-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (window.sounds) window.sounds.speak(engText);
+                });
+            });
+
+            frag.appendChild(item);
         });
 
+        list.appendChild(frag);
         this.dom.dictModal.classList.add('active');
     }
 

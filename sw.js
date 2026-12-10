@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ingoyun-cache-v12';
+const CACHE_NAME = 'ingoyun-cache-v13';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
