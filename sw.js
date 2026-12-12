@@ -1,8 +1,9 @@
-const CACHE_NAME = 'ingoyun-cache-v15';
+const CACHE_NAME = 'ingoyun-cache-v16';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './kelimeler.html',
+  './kartlar.html',
   './style.css',
   './audio.js',
   './game.js',

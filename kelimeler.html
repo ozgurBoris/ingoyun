@@ -370,6 +370,7 @@
                     <span class="count-badge" id="word-total-badge">0</span>
                 </div>
                 <div class="header-tools">
+                    <a href="kartlar.html" class="tool-btn" style="text-decoration:none;" title="Tekli Kart Çalışma (Gün Seç)">🃏</a>
                     <button class="tool-btn" id="shuffle-btn" title="Kelimeleri Karıştır">🔀</button>
                     <button class="tool-btn" id="flip-all-btn" title="Hepsini Çevir / Sıfırla">↻</button>
                 </div>
@@ -402,6 +403,27 @@
             const daysData = (typeof WORDS_DATA !== 'undefined') ? WORDS_DATA : [];
             const allWords = [];
 
+            function normalizeForSearch(str) {
+                if (!str) return '';
+                return str
+                    .replace(/İ/g, 'i')
+                    .replace(/I/g, 'i')
+                    .replace(/ı/g, 'i')
+                    .replace(/Ğ/g, 'g')
+                    .replace(/ğ/g, 'g')
+                    .replace(/Ü/g, 'u')
+                    .replace(/ü/g, 'u')
+                    .replace(/Ş/g, 's')
+                    .replace(/ş/g, 's')
+                    .replace(/Ö/g, 'o')
+                    .replace(/ö/g, 'o')
+                    .replace(/Ç/g, 'c')
+                    .replace(/ç/g, 'c')
+                    .toLowerCase()
+                    .replace(/\s+/g, ' ')
+                    .trim();
+            }
+
             daysData.forEach((d) => {
                 const opt = document.createElement('option');
                 opt.value = String(d.day);
@@ -417,7 +439,9 @@
                         en,
                         pos: w.pos || '',
                         tr,
-                        searchKey: (en + ' ' + tr).toLocaleLowerCase('tr-TR')
+                        enNorm: normalizeForSearch(en),
+                        trNorm: normalizeForSearch(tr),
+                        searchKey: normalizeForSearch(`${en} ${tr} ${w.synonyms || ''}`)
                     });
                 });
             });
@@ -498,21 +522,30 @@
             }
 
             function applyFilters() {
-                const q = searchInput.value.trim().toLocaleLowerCase('tr-TR');
+                const q = normalizeForSearch(searchInput.value);
                 const selectedDay = daySelect.value;
                 filteredWords = allWords.filter((item) => {
                     if (selectedDay !== 'all' && String(item.day) !== selectedDay) return false;
                     if (q && !item.searchKey.includes(q)) return false;
                     return true;
                 });
+                if (q) {
+                    // Prioritize prefix matches on EN or TR word
+                    filteredWords.sort((a, b) => {
+                        const aStart = (a.enNorm.startsWith(q) || a.trNorm.startsWith(q)) ? 0 : 1;
+                        const bStart = (b.enNorm.startsWith(q) || b.trNorm.startsWith(q)) ? 0 : 1;
+                        return aStart - bStart;
+                    });
+                }
                 resetGrid();
             }
 
             let searchTimer = null;
             searchInput.addEventListener('input', () => {
                 clearTimeout(searchTimer);
-                searchTimer = setTimeout(applyFilters, 150);
+                searchTimer = setTimeout(applyFilters, 100);
             });
+            searchInput.addEventListener('search', applyFilters);
 
             daySelect.addEventListener('change', applyFilters);
 
