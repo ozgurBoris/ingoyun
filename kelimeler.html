@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#1b1e1d">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Tüm Kelimeler (1080) - İngOyun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet"></noscript>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="icon" href="icon-192.png">
+    <style>
+        :root {
+            --bg-dark: #1b1e1d;
+            --bg-card: #252a28;
+            --bg-surface: #2d3330;
+            --text-white: #ffffff;
+            --text-muted: #9aa4a0;
+            --accent-green: #22c55e;
+            --accent-lime: #a3e635;
+            --accent-gold: #ffd13b;
+            --font-heading: 'Fredoka', 'Nunito', system-ui, -apple-system, sans-serif;
+            --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #121413;
+            color: var(--text-white);
+            font-family: var(--font-body);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .page-shell {
+            width: 100%;
+            max-width: 680px;
+            min-height: 100vh;
+            background-color: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: #1b1e1d;
+            border-bottom: 1px solid #2f3733;
+            padding: 12px 12px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #28302c;
+            color: #ffffff;
+            text-decoration: none;
+            border: 1px solid #3c4642;
+            border-radius: 12px;
+            padding: 7px 11px;
+            font-family: var(--font-heading);
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .back-link:active {
+            transform: scale(0.96);
+        }
+
+        .page-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .page-title {
+            font-family: var(--font-heading);
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .count-badge {
+            background: #22c55e;
+            color: #0b1a10;
+            font-family: var(--font-heading);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .header-tools {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tool-btn {
+            background: #28302c;
+            color: #e5e7eb;
+            border: 1px solid #3c4642;
+            border-radius: 10px;
+            padding: 6px 9px;
+            font-family: var(--font-heading);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .tool-btn:active {
+            transform: scale(0.95);
+        }
+
+        .tool-btn.active-mode {
+            background: #1f3b2a;
+            border-color: #22c55e;
+            color: #4ade80;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 0;
+            background: #252a28;
+            border: 1px solid #3b4440;
+            border-radius: 12px;
+            padding: 8px 12px;
+            color: #ffffff;
+            font-family: var(--font-body);
+            font-size: 13px;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: #22c55e;
+        }
+
+        .day-select {
+            background: #252a28;
+            border: 1px solid #3b4440;
+            border-radius: 12px;
+            padding: 8px 10px;
+            color: #ffffff;
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 700;
+            outline: none;
+            max-width: 145px;
+        }
+
+        .day-select:focus {
+            border-color: #22c55e;
+        }
+
+        .sub-hint {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* 3-Column Flashcard Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            padding: 10px 10px 28px;
+            flex: 1;
+            align-content: start;
+        }
+
+        .word-card {
+            perspective: 800px;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            content-visibility: auto;
+            contain-intrinsic-size: 104px;
+        }
+
+        .word-card-inner {
+            display: grid;
+            width: 100%;
+            min-height: 102px;
+            transform-style: preserve-3d;
+            transition: transform 0.36s cubic-bezier(0.22, 0.8, 0.36, 1);
+        }
+
+        .word-card.flipped .word-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            grid-area: 1 / 1;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 14px;
+            padding: 8px 7px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            border: 1.5px solid #343e39;
+            background: #232826;
+            overflow: hidden;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            background: #1f2e25;
+            border-color: #22c55e;
+        }
+
+        .card-top {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+
+        .day-tag {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--text-muted);
+            background: #1a1e1c;
+            padding: 2px 5px;
+            border-radius: 6px;
+        }
+
+        .card-back .day-tag {
+            color: #86efac;
+            background: rgba(34, 197, 94, 0.15);
+        }
+
+        .card-speak-btn {
+            background: #2e3732;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            cursor: pointer;
+            color: #22c55e;
+            flex-shrink: 0;
+        }
+
+        .card-speak-btn:active {
+            transform: scale(0.9);
+        }
+
+        .card-en {
+            font-family: var(--font-heading);
+            font-size: 13px;
+            font-weight: 700;
+            color: #4ade80;
+            line-height: 1.2;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            margin: 5px 0 2px;
+        }
+
+        .card-pos {
+            font-size: 10px;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .card-tr {
+            font-size: 12px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.25;
+            word-break: break-word;
+            margin: 4px 0;
+        }
+
+        .card-back-en {
+            font-size: 10px;
+            color: #a3e635;
+            opacity: 0.85;
+            word-break: break-word;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: var(--text-muted);
+            padding: 40px 16px;
+            font-size: 14px;
+        }
+
+        .load-sentinel {
+            width: 100%;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        @media (min-width: 520px) {
+            .cards-grid {
+                gap: 10px;
+                padding: 14px 14px 32px;
+            }
+            .card-en {
+                font-size: 15px;
+            }
+            .card-tr {
+                font-size: 13px;
+            }
+            .word-card-inner {
+                min-height: 112px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="sticky-header">
+            <div class="header-row">
+                <a href="index.html" class="back-link">← Oyun</a>
+                <div class="page-title-wrap">
+                    <h1 class="page-title">Tüm Kelimeler</h1>
+                    <span class="count-badge" id="word-total-badge">0</span>
+                </div>
+                <div class="header-tools">
+                    <button class="tool-btn" id="shuffle-btn" title="Kelimeleri Karıştır">🔀</button>
+                    <button class="tool-btn" id="flip-all-btn" title="Hepsini Çevir / Sıfırla">↻</button>
+                </div>
+            </div>
+            <div class="filter-row">
+                <input type="search" id="search-input" class="search-input" placeholder="İngilizce veya Türkçe ara..." autocomplete="off">
+                <select id="day-select" class="day-select" aria-label="Gün filtresi">
+                    <option value="all">Tüm Günler</option>
+                </select>
+            </div>
+            <div class="sub-hint">Karta dokununca arkası döner • Dinlemek için 🔊 bas</div>
+        </header>
+
+        <main class="cards-grid" id="cards-grid"></main>
+        <div class="load-sentinel" id="load-sentinel"></div>
+    </div>
+
+    <script src="words_data.js" defer></script>
+    <script src="audio.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const gridEl = document.getElementById('cards-grid');
+            const sentinelEl = document.getElementById('load-sentinel');
+            const searchInput = document.getElementById('search-input');
+            const daySelect = document.getElementById('day-select');
+            const badgeEl = document.getElementById('word-total-badge');
+            const shuffleBtn = document.getElementById('shuffle-btn');
+            const flipAllBtn = document.getElementById('flip-all-btn');
+
+            const daysData = (typeof WORDS_DATA !== 'undefined') ? WORDS_DATA : [];
+            const allWords = [];
+
+            daysData.forEach((d) => {
+                const opt = document.createElement('option');
+                opt.value = String(d.day);
+                opt.textContent = `${d.day}. Gün (${d.words.length})`;
+                daySelect.appendChild(opt);
+
+                d.words.forEach((w, idx) => {
+                    const en = w.displayWord || w.word || '';
+                    const tr = w.meaning || '';
+                    allWords.push({
+                        day: d.day,
+                        num: idx + 1,
+                        en,
+                        pos: w.pos || '',
+                        tr,
+                        searchKey: (en + ' ' + tr).toLocaleLowerCase('tr-TR')
+                    });
+                });
+            });
+
+            let filteredWords = [...allWords];
+            let renderedCount = 0;
+            let allFlipped = false;
+            const BATCH_SIZE = 90;
+
+            function createCard(item) {
+                const card = document.createElement('div');
+                card.className = allFlipped ? 'word-card flipped' : 'word-card';
+                card.innerHTML = `
+                    <div class="word-card-inner">
+                        <div class="card-face card-front">
+                            <div class="card-top">
+                                <span class="day-tag">G${item.day}</span>
+                                <button class="card-speak-btn" type="button" title="Dinle">🔊</button>
+                            </div>
+                            <div class="card-en">${item.en}</div>
+                            <div class="card-pos">${item.pos ? `(${item.pos})` : '&nbsp;'}</div>
+                        </div>
+                        <div class="card-face card-back">
+                            <div class="card-top">
+                                <span class="day-tag">G${item.day}</span>
+                                <button class="card-speak-btn" type="button" title="Dinle">🔊</button>
+                            </div>
+                            <div class="card-tr">${item.tr}</div>
+                            <div class="card-back-en">${item.en}</div>
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => {
+                    card.classList.toggle('flipped');
+                });
+
+                card.querySelectorAll('.card-speak-btn').forEach((btn) => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if (window.sounds) window.sounds.speak(item.en);
+                    });
+                });
+
+                return card;
+            }
+
+            function renderNextBatch() {
+                if (renderedCount >= filteredWords.length) {
+                    sentinelEl.textContent = '';
+                    return;
+                }
+                const end = Math.min(renderedCount + BATCH_SIZE, filteredWords.length);
+                const frag = document.createDocumentFragment();
+                for (let i = renderedCount; i < end; i++) {
+                    frag.appendChild(createCard(filteredWords[i]));
+                }
+                gridEl.appendChild(frag);
+                renderedCount = end;
+
+                if (renderedCount < filteredWords.length) {
+                    sentinelEl.textContent = `${renderedCount} / ${filteredWords.length} kelime yüklendi...`;
+                } else {
+                    sentinelEl.textContent = '';
+                }
+            }
+
+            function resetGrid() {
+                gridEl.innerHTML = '';
+                renderedCount = 0;
+                badgeEl.textContent = String(filteredWords.length);
+                if (filteredWords.length === 0) {
+                    gridEl.innerHTML = '<div class="empty-state">Aramanla eşleşen kelime bulunamadı.</div>';
+                    sentinelEl.textContent = '';
+                    return;
+                }
+                renderNextBatch();
+            }
+
+            function applyFilters() {
+                const q = searchInput.value.trim().toLocaleLowerCase('tr-TR');
+                const selectedDay = daySelect.value;
+                filteredWords = allWords.filter((item) => {
+                    if (selectedDay !== 'all' && String(item.day) !== selectedDay) return false;
+                    if (q && !item.searchKey.includes(q)) return false;
+                    return true;
+                });
+                resetGrid();
+            }
+
+            let searchTimer = null;
+            searchInput.addEventListener('input', () => {
+                clearTimeout(searchTimer);
+                searchTimer = setTimeout(applyFilters, 150);
+            });
+
+            daySelect.addEventListener('change', applyFilters);
+
+            shuffleBtn.addEventListener('click', () => {
+                for (let i = filteredWords.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [filteredWords[i], filteredWords[j]] = [filteredWords[j], filteredWords[i]];
+                }
+                resetGrid();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            flipAllBtn.addEventListener('click', () => {
+                allFlipped = !allFlipped;
+                flipAllBtn.classList.toggle('active-mode', allFlipped);
+                const cards = gridEl.querySelectorAll('.word-card');
+                for (let i = 0; i < cards.length; i++) {
+                    cards[i].classList.toggle('flipped', allFlipped);
+                }
+            });
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    if (entries.some((e) => e.isIntersecting)) {
+                        renderNextBatch();
+                    }
+                }, { rootMargin: '400px' });
+                observer.observe(sentinelEl);
+            } else {
+                // Fallback: load all if IntersectionObserver unavailable
+                while (renderedCount < filteredWords.length) renderNextBatch();
+            }
+
+            resetGrid();
+        });
+    </script>
+</body>
+</html>
