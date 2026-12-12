@@ -30,22 +30,32 @@
     -webkit-touch-callout: none;
 }
 
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
 body {
+    position: fixed;
+    inset: 0;
     background-color: #121413;
     font-family: var(--font-body);
     color: var(--text-white);
-    min-height: 100vh;
+    height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow-x: hidden;
+    overflow: hidden;
+    overscroll-behavior: none;
 }
 
 /* App Container (Phone Frame on Desktop) */
 #app-container {
     width: 100%;
     max-width: 440px;
-    height: 100vh;
+    height: 100%;
     max-height: 900px;
     background-color: var(--bg-dark);
     display: flex;
@@ -59,18 +69,19 @@ body {
 @media (max-width: 500px) {
     #app-container {
         max-width: 100%;
-        height: 100vh;
-        max-height: 100vh;
+        height: 100%;
+        max-height: 100%;
         border-radius: 0;
     }
 }
 
 /* Top Header Bar */
 .top-bar {
+    flex-shrink: 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 18px 8px;
+    padding: calc(10px + env(safe-area-inset-top)) 16px 6px;
     background: transparent;
     z-index: 10;
 }
@@ -167,12 +178,13 @@ body {
 
 /* Timer Bar Section (Zaman) */
 .timer-container {
+    flex-shrink: 0;
     width: 100%;
-    height: 175px;
+    height: clamp(82px, 16dvh, 155px);
     background-color: var(--timer-track);
     position: relative;
     overflow: hidden;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     contain: layout style paint;
 }
 
@@ -217,13 +229,14 @@ body {
 
 /* Target Word Display */
 .word-display-section {
-    padding: 10px 16px;
+    flex-shrink: 0;
+    padding: 6px 14px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-    min-height: 64px;
+    gap: 2px;
+    min-height: 52px;
     contain: layout style;
 }
 
@@ -231,9 +244,9 @@ body {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     font-family: var(--font-heading);
-    font-size: 32px;
+    font-size: clamp(24px, 6.8vw, 32px);
     font-weight: 700;
     letter-spacing: 2px;
     text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.7);
@@ -254,26 +267,30 @@ body {
 
 .word-tr-meaning {
     font-family: var(--font-heading);
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
     color: #ffd13b;
     text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
-    margin-top: 4px;
+    margin-top: 2px;
     text-align: center;
     letter-spacing: 0.3px;
-    max-width: 90%;
-    line-height: 1.3;
+    max-width: 92%;
+    line-height: 1.25;
 }
 
 /* 5x5 Grid Board */
 .grid-container {
-    flex: 1;
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 6px 14px 10px;
+    padding: 6px 14px;
     position: relative;
+    overflow: hidden;
     touch-action: none;
+    container-type: size;
 }
 
 .blob-grid {
@@ -281,10 +298,13 @@ body {
     grid-template-columns: repeat(5, 1fr);
     grid-template-rows: repeat(5, 1fr);
     gap: 6px;
-    width: 100%;
+    width: min(100%, 390px);
     max-width: 390px;
     aspect-ratio: 1 / 1;
+    width: min(100cqw, 100cqh, 390px);
+    height: min(100cqw, 100cqh, 390px);
     position: relative;
+    touch-action: none;
 }
 
 /* Individual Blob Cell */
@@ -454,10 +474,11 @@ body {
 
 /* Bottom Controls */
 .bottom-controls {
+    flex-shrink: 0;
     display: flex;
     justify-content: space-around;
     align-items: center;
-    padding: 10px 16px 14px;
+    padding: 8px 14px calc(12px + env(safe-area-inset-bottom));
     background: transparent;
     z-index: 10;
     gap: 8px;
@@ -531,8 +552,9 @@ body {
     gap: 12px;
     transform: translateY(20px) scale(0.95);
     transition: transform 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-    max-height: 85vh;
+    max-height: 88dvh;
     overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .modal-overlay.active .modal-card {
@@ -542,6 +564,10 @@ body {
 .modal-icon-badge {
     width: 60px;
     height: 60px;
+    min-width: 60px;
+    min-height: 60px;
+    flex-shrink: 0;
+    aspect-ratio: 1 / 1;
     border-radius: 50%;
     display: flex;
     align-items: center;
